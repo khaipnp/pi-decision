@@ -1,0 +1,29 @@
+{
+  "name": "tool-router",
+  "version": "0.1.0",
+  "description": "Pi extension: prunes unused optional tool groups before each turn using an available classifier model (Jev, Clef Flash, ...)",
+  "keywords": [
+    "pi-package"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/khaipnp/pi-tool-router.git"
+  },
+  "type": "module",
+  "files": [
+    "extensions",
+    "lib"
+  ],
+  "scripts": {
+    "test": "node --test tests/"
+  },
+  "pi": {
+    "extensions": [
+      "./extensions/tool-router.js"
+    ]
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*"
+  }
+}
