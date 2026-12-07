@@ -21,7 +21,7 @@ The footer shows what the router did for the current session:
 | `tools: all 13` | Nothing hidden: every group may be needed, the classifier failed, or a non-user run |
 | `tools: all (no classifier)` | No classifier model available |
 
-It works with Pi's default footer and with [pi-statusline](https://github.com/khaipnp/pi-statusline), which shows it on the second line when "other extension statuses" is checked.
+It works with Pi's default footer and with [pi-statusline](https://github.com/khaipnp/pi-statusline), which shows it on the second line when "Other extension statuses" is checked.
 
 ## Install
 
