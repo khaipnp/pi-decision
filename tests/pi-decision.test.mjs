@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import toolRouterExtension from '../extensions/tool-router.js'
+import piDecisionExtension from '../extensions/pi-decision.js'
 import { formatRouterStatus, groupPrunableTools, pickClassifierModel, planToolRouting } from '../lib/router.js'
 
 const CORE_TOOLS = [
@@ -165,7 +165,7 @@ test('planToolRouting fails open on uncertain probabilities, classifier errors, 
   assert.equal(noClassifier.usedClassifier, false)
 })
 
-test('tool-router extension locks Turn 1 pruned set for prompt caching, updates selectedTools, and expands only on rule match', async () => {
+test('pi-decision extension locks Turn 1 pruned set for prompt caching, updates selectedTools, and expands only on rule match', async () => {
   const handlers = new Map()
   let allTools = [...CORE_TOOLS, ...DELEGATION_TOOLS, ...TERMINAL_TOOLS]
   let active = allTools.map((tool) => tool.name)
@@ -180,7 +180,7 @@ test('tool-router extension locks Turn 1 pruned set for prompt caching, updates 
       active = [...next]
     }
   }
-  toolRouterExtension(pi)
+  piDecisionExtension(pi)
 
   const statuses = []
   const ctx = {
@@ -212,8 +212,8 @@ test('tool-router extension locks Turn 1 pruned set for prompt caching, updates 
   assert.deepEqual(active, CORE_TOOLS.map((tool) => tool.name))
   assert.deepEqual(turn1Selected, CORE_TOOLS.map((tool) => tool.name))
   assert.deepEqual(statuses.slice(-2), [
-    ['tool-router', 'tools: routing\u2026'],
-    ['tool-router', 'tools 7/13 \u00b7 hidden: delegation, terminal']
+    ['pi-decision', 'tools: routing\u2026'],
+    ['pi-decision', 'tools 7/13 \u00b7 hidden: delegation, terminal']
   ])
 
   // Turn 2: async MCP tools arrive, but locked set stays identical without calling classify again.
@@ -238,14 +238,14 @@ test('tool-router extension locks Turn 1 pruned set for prompt caching, updates 
   // Custom continuation turn restores full baseline.
   await handlers.get('before_agent_start')({ messageType: 'custom' }, ctx)
   assert.deepEqual(active, allTools.map((tool) => tool.name))
-  assert.deepEqual(statuses.at(-1), ['tool-router', 'tools: all 15'])
+  assert.deepEqual(statuses.at(-1), ['pi-decision', 'tools: all 15'])
 })
 
-test('tool-router extension falls back to clef-flash when typesafe jev fails or hits quota', async () => {
+test('pi-decision extension falls back to clef-flash when typesafe jev fails or hits quota', async () => {
   const handlers = new Map()
   let active = [...ALL_NAMES]
   const tried = []
-  toolRouterExtension({
+  piDecisionExtension({
     on: (event, fn) => handlers.set(event, fn),
     getAllTools: () => ALL_TOOLS,
     getActiveTools: () => [...active],
@@ -277,12 +277,12 @@ test('tool-router extension falls back to clef-flash when typesafe jev fails or 
   assert.deepEqual(active, CORE_TOOLS.map((tool) => tool.name))
 })
 
-test('tool-router extension does nothing inside worker processes', () => {
+test('pi-decision extension does nothing inside worker processes', () => {
   const prev = process.env.PI_DELEGATION_ROLE
   process.env.PI_DELEGATION_ROLE = 'worker'
   try {
     let registered = 0
-    toolRouterExtension({ on: () => { registered++ } })
+    piDecisionExtension({ on: () => { registered++ } })
     assert.equal(registered, 0)
   } finally {
     if (prev === undefined) delete process.env.PI_DELEGATION_ROLE

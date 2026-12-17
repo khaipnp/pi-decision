@@ -1,4 +1,4 @@
-# pi-tool-router
+# pi-decision
 
 Trims the tool list Pi sends to the model. Before the first user turn of a session it asks a classifier model which optional tool groups the prompt might need, and hides the groups it is at least 75% sure are not needed.
 
@@ -26,18 +26,16 @@ It works with Pi's default footer and with [pi-statusline](https://github.com/kh
 ## Install
 
 ```bash
-pi install git:github.com/khaipnp/pi-tool-router
+pi install git:github.com/khaipnp/pi-decision
 ```
 
 It needs at least one classifier model in Pi's model registry; without one it does nothing.
-
-**Pi Desktop:** the package name is `tool-router`, the same as Pi Desktop's built-in package, so installing it replaces the built-in one instead of loading both.
 
 ## Development
 
 ```bash
 npm test
-pi -e ./extensions/tool-router.js
+pi -e ./extensions/pi-decision.js
 ```
 
 ## License

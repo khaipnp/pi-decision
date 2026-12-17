@@ -1,5 +1,5 @@
 {
-  "name": "tool-router",
+  "name": "pi-decision",
   "version": "0.1.0",
   "description": "Pi extension: prunes unused optional tool groups before each turn using an available classifier model (Jev, Clef Flash, ...)",
   "keywords": [
@@ -8,7 +8,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/khaipnp/pi-tool-router.git"
+    "url": "git+https://github.com/khaipnp/pi-decision.git"
   },
   "type": "module",
   "files": [
@@ -20,7 +20,7 @@
   },
   "pi": {
     "extensions": [
-      "./extensions/tool-router.js"
+      "./extensions/pi-decision.js"
     ]
   },
   "peerDependencies": {

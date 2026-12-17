@@ -1,7 +1,7 @@
 import { formatRouterStatus, groupIdForTool, groupPrunableTools, matchedByRule, planToolRouting, rankClassifierModels } from '../lib/router.js'
 
 const CLASSIFY_TIMEOUT_MS = 2_000
-const STATUS_KEY = 'tool-router'
+const STATUS_KEY = 'pi-decision'
 
 function sameToolList(a, b) {
   return a.length === b.length && a.every((name, index) => name === b[index])
