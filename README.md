@@ -12,7 +12,7 @@ Trims the tool list Pi sends to the model. Before the first user turn of a sessi
 
 ## Status
 
-The footer shows what the router did for the current session:
+The footer shows what pi-decision did for the current session:
 
 | Status | Meaning |
 |---|---|
@@ -30,6 +30,13 @@ pi install git:github.com/khaipnp/pi-decision
 ```
 
 It needs at least one classifier model in Pi's model registry; without one it does nothing.
+
+**Upgrading from `pi-tool-router`:** the package was renamed. Remove the old source and install the new one:
+
+```bash
+pi remove git:github.com/khaipnp/pi-tool-router
+pi install git:github.com/khaipnp/pi-decision
+```
 
 ## Development
 

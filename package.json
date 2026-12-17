@@ -1,6 +1,6 @@
 {
   "name": "pi-decision",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Pi extension: prunes unused optional tool groups before each turn using an available classifier model (Jev, Clef Flash, ...)",
   "keywords": [
     "pi-package"
